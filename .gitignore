@@ -1,6 +1,7 @@
 # raw / processed data are not committed (download via src/01_download.py)
 data/raw/*
 data/processed/*
+data/processed_musical/*
 !data/raw/.gitkeep
 !data/processed/.gitkeep
 tests/tmp/
@@ -9,3 +10,6 @@ __pycache__/
 .venv/
 .ipynb_checkpoints/
 .DS_Store
+
+# audit packet contains raw review text (not redistributed); the coding sheet and key are committed
+audit/audit_packet.html

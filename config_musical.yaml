@@ -1,0 +1,96 @@
+# ------------------------------------------------------------------
+# FROZEN TRANSFER CONFIGURATION (PROTOCOL.md). Identical to config.yaml except the
+# category, file paths and queue_policy.frozen. Do not edit after the protocol commit.
+# Central configuration. Every threshold / date used in the paper lives
+# here so results can be reproduced from one file.
+# ------------------------------------------------------------------
+
+seed: 42
+results_dir: results/transfer_musical
+
+data:
+  category: Musical_Instruments
+  # Raw file is fetched by src/01_download.py from the official McAuley Lab mirrors.
+  reviews_sha256: null        # recorded after download, see PROTOCOL.md
+  raw_reviews: data/raw/Musical_Instruments.jsonl.gz
+  raw_meta: data/raw/meta_Musical_Instruments.jsonl.gz
+  clean_reviews: data/processed_musical/reviews_clean     # extension added automatically (.parquet or .csv.gz)
+  windows: data/processed_musical/product_windows         # extension added automatically
+  # Study period (inclusive). Reviews outside are dropped.
+  start_date: "2014-01-01"
+  end_date: "2023-09-30"
+
+windows:
+  # Decision dates are the first day of each calendar month.
+  # Past (feature) window = the `past_months` full months BEFORE the decision month.
+  # Future (target) window = the `future_months` full months starting AT the decision month.
+  past_months: 2
+  future_months: 1
+
+label:
+  low_rating_max: 2          # ratings <= this count as "low" (1-2 stars)
+  min_past_reviews: 5        # product must have >= this many reviews in past window to be scored
+  min_future_reviews: 5      # future window needs >= this many reviews to be labelled (else unlabelled)
+  min_future_low_share: 0.30 # future low-rating share must be >= this
+  min_share_increase: 0.10   # ...and exceed past low-rating share by >= this (absolute)
+
+sensitivity:
+  # Grid explored by 03_label_report.py
+  min_share_increase: [0.05, 0.10, 0.15]
+  min_future_reviews: [3, 5]
+  min_past_reviews: [3, 5]
+
+split:
+  # Chronological split on decision date (inclusive bounds).
+  train_end: "2020-12-31"
+  val_end: "2021-12-31"
+  # test = everything after val_end
+
+features:
+  features_table: data/processed_musical/features      # labelled rows + all model inputs
+  docs_table: data/processed_musical/window_docs       # one text document per labelled window
+  # text document per window: from each past month keep up to N reviews,
+  # lowest-rated first (complaints carry the signal), then most recent
+  max_reviews_per_month_doc: 25
+  max_chars_per_review: 400
+
+baselines:
+  cusum_k: [0.0, 0.05, 0.10, 0.20]   # CUSUM slack values; best chosen on validation
+
+evaluation:
+  top_frac: 0.10          # precision/recall in the top 10% of ranked windows
+  monthly_capacity: 50    # alerts a quality team can investigate per month
+  n_bootstrap: 200        # bootstrap resamples for test-set confidence intervals
+
+models:
+  predictions: results/transfer_musical/predictions.csv.gz
+  tfidf:
+    max_features: 20000
+    ngram_range: [1, 2]
+    min_df: 5
+  svd_components: 100          # TF-IDF -> dense components for gradient boosting
+  logreg_C: [0.1, 1.0]         # chosen on validation PR-AUC
+  hgb_grid:                    # chosen on validation PR-AUC
+    - {learning_rate: 0.05, max_leaf_nodes: 15, max_iter: 300}
+    - {learning_rate: 0.05, max_leaf_nodes: 31, max_iter: 300}
+
+# ------------------------------------------------------------------
+# Decision-date queue (src/08-12). See PROTOCOL.md.
+# frozen: false reproduces the submitted replay (settings tuned on 2021).
+# The frozen values below are the settings that tuning selected; they are
+# used unchanged for the 2021 replay (--period val) and the transfer category.
+# ------------------------------------------------------------------
+queue_policy:
+  frozen: true            # PRE-REGISTERED: nothing is tuned on this category
+  hgb_params: {learning_rate: 0.05, max_leaf_nodes: 15, max_iter: 300}
+  cusum_comparator: cusum_k0.05
+  capacities: [10, 50, 100, 200]
+
+case_rule:
+  cooldown_months: 3      # an alert opens a case that stays open for 3 decision months
+  reopen_increase: 0.10   # reopen early if feature-window low share rises >= 10 pp above its value at opening
+  capacities: [50, 200]
+
+endpoints:
+  block_months: 3
+  draws: 5000
