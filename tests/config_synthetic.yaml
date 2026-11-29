@@ -8,10 +8,7 @@ results_dir: tests/tmp/results
 
 data:
   category: Appliances
-  # Amazon Reviews'23 raw review file (verify URL against
-  # https://amazon-reviews-2023.github.io/ if the download fails)
-  reviews_url: https://datarepo.eng.ucsd.edu/mcauley_group/data/amazon_2023/raw/review_categories/Appliances.jsonl.gz
-  meta_url: https://datarepo.eng.ucsd.edu/mcauley_group/data/amazon_2023/raw/meta_categories/meta_Appliances.jsonl.gz
+  # Raw file is fetched by src/01_download.py from the official McAuley Lab mirrors.
   raw_reviews: tests/tmp/Appliances_synthetic.jsonl.gz
   raw_meta: data/raw/meta_Appliances.jsonl.gz
   clean_reviews: tests/tmp/reviews_clean     # extension added automatically (.parquet or .csv.gz)
@@ -73,3 +70,24 @@ models:
   hgb_grid:                    # chosen on validation PR-AUC
     - {learning_rate: 0.05, max_leaf_nodes: 15, max_iter: 300}
     - {learning_rate: 0.05, max_leaf_nodes: 31, max_iter: 300}
+
+# ------------------------------------------------------------------
+# Decision-date queue (src/08-12). See PROTOCOL.md.
+# frozen: false reproduces the submitted replay (settings tuned on 2021).
+# The frozen values below are the settings that tuning selected; they are
+# used unchanged for the 2021 replay (--period val) and the transfer category.
+# ------------------------------------------------------------------
+queue_policy:
+  frozen: false
+  hgb_params: {learning_rate: 0.05, max_leaf_nodes: 15, max_iter: 300}
+  cusum_comparator: cusum_k0.05
+  capacities: [10, 50, 100, 200]
+
+case_rule:
+  cooldown_months: 3      # an alert opens a case that stays open for 3 decision months
+  reopen_increase: 0.10   # reopen early if feature-window low share rises >= 10 pp above its value at opening
+  capacities: [50, 200]
+
+endpoints:
+  block_months: 3
+  draws: 500

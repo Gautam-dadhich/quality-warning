@@ -74,6 +74,9 @@ def main() -> None:
     ap.add_argument("--config", default=None)
     ap.add_argument("--decision-queue", action="store_true",
                     help="Build numeric features for all past-eligible windows, including unknown outcomes.")
+    ap.add_argument("--with-text", action="store_true",
+                    help="With --decision-queue: also build text documents for every eligible window "
+                         "(needed by src/10_decision_time_benchmark.py for the +T models).")
     args = ap.parse_args()
     cfg = load_config(args.config)
     P = int(cfg["windows"]["past_months"])
@@ -158,12 +161,15 @@ def main() -> None:
     for c in cs_cols:
         feats[c] = merged[c].fillna(0).to_numpy()
 
+    suffix = "_queue" if args.decision_queue else ""
     if args.decision_queue:
-        p = save_table(feats, fcfg["features_table"] + "_queue")
+        p = save_table(feats, fcfg["features_table"] + suffix)
         print(f"Saved decision-time cohort -> {p} ({len(feats):,} windows)")
-        return
-    p = save_table(feats, fcfg["features_table"])
-    print(f"Saved features -> {p}  ({len(feats):,} rows, {feats.shape[1]} columns)")
+        if not args.with_text:
+            return
+    else:
+        p = save_table(feats, fcfg["features_table"])
+        print(f"Saved features -> {p}  ({len(feats):,} rows, {feats.shape[1]} columns)")
 
     # ---- text documents per window
     print("Building text documents per window ...")
@@ -184,7 +190,7 @@ def main() -> None:
         docs = m if docs is None else docs + " " + m
     docs_df = pd.DataFrame({"product_id": win["product_id"], "decision_date": win["decision_date"],
                             "doc": docs.str.strip()})
-    p = save_table(docs_df, fcfg["docs_table"])
+    p = save_table(docs_df, fcfg["docs_table"] + suffix)
     print(f"Saved documents -> {p}  (median length {int(docs_df['doc'].str.len().median()):,} chars)")
     print(f"Done in {time.time() - t0:.0f}s. Next: python src/05_baselines.py")
 
