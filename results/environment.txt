@@ -1,7 +1,7 @@
-python 3.12.16
+python 3.13.18
 pandas 2.2.3
 numpy 2.4.6
 scikit-learn 1.6.1
-os Linux-6.18.64-x86_64-with-glibc2.41
-cpus 9
-ram_gb 10.5
+os Linux-6.6.159+-x86_64-with-glibc2.39
+cpus 2
+ram_gb 13.6

@@ -90,8 +90,13 @@ def main():
                        items.loc[items.rater_2.ne(""), ["item_id", "rater_2"]].rename(columns={"rater_2": "rater"})])
     for c in ["issue_type (D/L/S/I/N/X)", "product_issue (1/0)", "evidence (short quote)", "minutes"]:
         sheet[c] = ""
-    sheet.sort_values(["rater", "item_id"]).to_csv(out / "coding_sheet.csv", index=False)
-    items.to_csv(out / "audit_key.csv", index=False)
+    # never overwrite completed coding records that are already in audit/
+    sheet_path, key_path = out / "coding_sheet.csv", out / "audit_key.csv"
+    if sheet_path.exists() or key_path.exists():
+        sheet_path, key_path = out / "coding_sheet_new.csv", out / "audit_key_new.csv"
+        print("audit/coding_sheet.csv or audit_key.csv already exists; writing *_new.csv instead")
+    sheet.sort_values(["rater", "item_id"]).to_csv(sheet_path, index=False)
+    items.to_csv(key_path, index=False)
     print(f"{len(items)} unique items ({args.per_policy} per policy, overlaps merged); "
           f"{len(dbl)} double-coded; {len(sheet)} codings in total")
     print(sheet.rater.value_counts().to_string())

@@ -3,19 +3,8 @@
 This file fixes the queue policy, the evaluation data and the hypotheses **before**
 the confirmatory runs. It is committed to the public repository before any of the
 runs below are executed; the commit timestamp is the record of pre-registration.
-
-## Implementation history
-
-Revision [cd788c7](https://github.com/Gautam-dadhich/quality-warning/tree/cd788c7)
-recorded the evaluation category and period, settings, comparators, case rule,
-and endpoints. The original protocol text is preserved at that revision.
-Revision [47fa589](https://github.com/Gautam-dadhich/quality-warning/tree/47fa589)
-updated the replay script to accept frozen settings and added the case-rule and
-endpoint scripts. The
-[commit comparison](https://github.com/Gautam-dadhich/quality-warning/compare/cd788c7...47fa589)
-shows those implementation changes. The public commit dates establish when
-the protocol and implementation were uploaded. They do not establish when
-the Musical Instruments outputs were first inspected.
+After that commit, this file, `config_musical.yaml` and `src/08`, `src/11`,
+`src/12` are not changed. Any deviation is reported in the paper.
 
 ## Why
 
@@ -83,3 +72,17 @@ python src/12_endpoints.py           --period val
 ```
 
 Results are written to `results/transfer_musical/` and `results/*_val.csv`.
+
+## Post-registration note (added 4 December 2026)
+
+Everything above this note is unchanged from revision
+[cd788c7](https://github.com/Gautam-dadhich/quality-warning/tree/cd788c7)
+(29 November 2026), which fixed the settings in `config.yaml` and
+`config_musical.yaml`. At that revision `src/11_case_rules.py` and
+`src/12_endpoints.py` did not yet exist, and `src/08_decision_queue.py` could not
+yet read the frozen settings. These scripts were committed at
+[47fa589](https://github.com/Gautam-dadhich/quality-warning/tree/47fa589)
+(30 November 2026), before the confirmatory runs; neither configuration file
+changed ([comparison](https://github.com/Gautam-dadhich/quality-warning/compare/cd788c7...47fa589)).
+The paper reports this as a deviation, together with the use of the second
+download host. Commit dates record uploads, not when outputs were viewed.

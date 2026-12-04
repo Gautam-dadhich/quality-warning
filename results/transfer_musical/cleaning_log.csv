@@ -1,0 +1,12 @@
+step,count
+raw reviews,3017439
+dropped: missing product/timestamp/rating,0
+dropped: rating outside 1-5,0
+dropped: outside study period,235880
+dropped: exact duplicates,30923
+kept but empty title+text,0
+clean reviews,2750636
+products,199404
+windows (n_past > 0),2001638
+windows scorable+labelled,80792
+positive windows,7619

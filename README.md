@@ -89,15 +89,18 @@ python src/12_endpoints.py      --period val
 ### 4. Blinded alert audit
 
 ```bash
-python src/13_audit_sample.py
+python src/13_audit_sample.py                      # rebuilds audit_packet.html; never overwrites the committed sheets
+python src/14_audit_analysis.py                    # results/audit_summary.csv, audit_agreement.csv, audit_by_outcome.csv
+python src/14_audit_analysis.py --exclude-rater C  # sensitivity reported in Section VI
 ```
 
-The sampling script creates an audit packet and a blank coding sheet. The
-coding guide is in [docs/audit_coding_guide.md](docs/audit_coding_guide.md).
-Section V-E of the paper reports the completed study. Reproducing that study
-requires the original completed human and AI ratings and timing records.
-A freshly generated packet does not contain those records. Step 14 summarizes
-a completed sheet using its accompanying key.
+The completed records used in the paper are committed in `audit/`:
+`coding_sheet.csv` (AI first-pass codes for all 90 alerts, marked `rater_type = AI`),
+`coding_sheet_human.csv` (independent, timed human codes for 30 of them) and
+`audit_key.csv` (which policies selected each alert, and its replay outcome).
+Step 14 reproduces every audit number in the paper from these three files. The
+packet itself holds raw review text and is not redistributed; step 13 rebuilds it.
+Coding rules are in [docs/audit_coding_guide.md](docs/audit_coding_guide.md).
 
 ### 5. Archived benchmark of the earlier report (helpful votes included)
 
@@ -121,7 +124,7 @@ superseded by step 2 (`decision_time_benchmark.csv`).
 | Table III (endpoints E1–E4) | [Musical Instruments](results/transfer_musical/endpoints.csv), [Appliances 2021](results/endpoints_val.csv), [Appliances 2022–23](results/endpoints.csv) |
 | Table IV (repeat-case analysis) | [Musical Instruments](results/transfer_musical/case_rules_summary.csv), [Appliances 2021](results/case_rules_summary_val.csv), [Appliances 2022–23](results/case_rules_summary.csv) |
 | Figures 1–3 (monthly outcomes and policy comparisons) | [Monthly Appliances counts](results/queue_monthly.csv) and the summaries linked in Tables I–II above |
-| Section V-E (alert audit) | The manuscript reports the results. The original completed coding and timing records are needed to recompute them. |
+| Section V-E and VI (alert audit, reading time, sensitivity) | [Summary](results/audit_summary.csv), [agreement and timing](results/audit_agreement.csv), [by outcome](results/audit_by_outcome.csv), [without rater C](results/audit_agreement_without_C.csv); inputs in [audit/](audit/) |
 | Figure 4 and Section V-F (time to confirmation) | [Dated crossings](results/warning_days.csv) and the [50-slot alert ledger](results/queue_top50.csv.gz) |
 
 For the 50-slot Appliances test queue, grouping the ledger by outcome gives

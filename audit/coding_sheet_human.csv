@@ -1,0 +1,31 @@
+item_id,rater,issue_type (D/L/S/I/N/X),product_issue (1/0),evidence (short quote),minutes,elapsed_seconds
+I002,A,L,1,"Sadly, while they say they work with our LG stove, they nowhere near fit.",1,64.44
+I011,A,N,0,Pods with lids. Glue on stainless steel rim,1,86.46
+I024,A,I,0,,3,208.25
+I031,A,L,1,Too small then mentioned on description and poor quality material.,1,74.44
+I047,A,L,1,doesn't fit whirlpool air conditioner.,1,53.10
+I053,A,I,0,the auto shutoff was almost instantaneous,3,193.30
+I060,A,D,1,It leaks. I was very disappointed. It has leaked every since I got it!,2,113.28
+I073,A,N,0,,1,84.78
+I080,A,L,1,Package says it's designed for inverted method. The online description does not mention anything about,2,112.81
+I085,A,X,0,,1,34.72
+I006,B,D,1,stopped working after 3 months,1,37.58
+I012,B,D,1,Filter grabber would not grab the filter. The points just slipped,1,10.21
+I025,B,D,1,Heating element burned out less than a month.,1,20.65
+I041,B,L,1,These do not work for a regular size coffee pot.,1,13.60
+I051,B,L,1,The item was too large for my freezer door.,1,14.12
+I055,B,L,1,Does not fit models listed.,1,47.54
+I061,B,N,0,,1,28.43
+I077,B,L,1,This does not fit my Frigidaire dishwasher it’s too bulky,1,13.79
+I081,B,D,1,Failed within a month of use,1,14.66
+I086,B,L,1,Samsung changed the locking mechanism but not the part number,1,15.26
+I008,C,L,1,,2,131.68
+I014,C,S,0,Cute. Cute and very helpful!,1,21.85
+I026,C,I,0,Leaks water Having problem with returning it. Defective machine. problem with gettng it returned,1,11.22
+I045,C,X,0,"Easy to install, burners don’t line up with burner circles.. Works good. Burners are offset.",1,9.54
+I052,C,L,1,Ice melts fast. Nice machine,1,9.64
+I057,C,N,0,GREAT FIX. this part is made well and easy to install fixed my agitator issues,1,9.20
+I067,C,S,0,Damage corner. Damage rear corner,1,9.73
+I078,C,X,0,Great Machine!. Compact and easy to use. It's a little noisy.,1,19.78
+I082,C,D,1,Not long lasting!. So disappointed!,1,29.50
+I088,C,S,0,,1,69.73

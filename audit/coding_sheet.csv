@@ -1,0 +1,121 @@
+item_id,rater,issue_type (D/L/S/I/N/X),product_issue (1/0),evidence (short quote),minutes,rater_type,ai_elapsed_seconds
+I001,A,D,1,Ice maker stopped producing ice after about 4 months or so.,0,AI,7.75
+I004,A,N,0,,0,AI,9.23
+I007,A,D,1,The magnet on bottom of the squishy unicorn came off.,0,AI,8.47
+I010,A,L,1,Doesn’t match even with the model number of the stove matching in the description.,0,AI,13.14
+I012,A,D,1,Tips were too slippery to separate coffee filters from the stack.,0,AI,12.7
+I013,A,D,1,They’re still dirty after a two rinse heavy duty wash cycle.,0,AI,13.04
+I016,A,D,1,Screen tore after two uses.,0,AI,11.91
+I018,A,N,0,,0,AI,18.05
+I019,A,D,1,Essentially it leaks well over half the water into the drip pan.,0,AI,10.35
+I022,A,D,1,"Ignitor works as intended, but died after 2 months.",0,AI,11.9
+I024,A,D,1,The spinner is the waste as practically did not remove any water.,0,AI,11.59
+I025,A,D,1,Heating element burned out less than a month.,0,AI,10.18
+I028,A,D,1,These came warped and haven't been able to bend them back.,0,AI,11.24
+I031,A,L,1,Did not fit range model as defined,0,AI,16.62
+I033,A,D,1,"The replacement filters fit just fine, but do not wick very well.",0,AI,11.64
+I034,A,D,1,quit making ice on day 41,0,AI,9.43
+I037,A,D,1,the lid's plastic latch does not have a firm grip.,0,AI,11.13
+I040,A,D,1,It worked great for a few cycles and then it stopped working.,0,AI,5.91
+I043,A,L,1,Product clearly says it works with Keurig 2.0 systems but it does not.,0,AI,7.29
+I046,A,L,1,They are a bit too high for my Mr. Coffee filter holder.,0,AI,6.67
+I048,A,D,1,The clip to snap this product is flimsy and breaks off easily.,0,AI,8.06
+I049,A,D,1,Cheaply made and stopped working during first load.,0,AI,6.45
+I051,A,L,1,The item was too large for my freezer door.,0,AI,7.71
+I052,A,N,0,,0,AI,12.31
+I055,A,L,1,Does not work to replace ADQ747935 as advertised.,0,AI,7.11
+I058,A,N,0,,0,AI,6.0
+I061,A,N,0,,0,AI,12.98
+I064,A,L,1,Not actually a LG mfged OEM pump.,0,AI,11.38
+I067,A,S,0,the freezer was delivered with a dent on the side of the door.,0,AI,8.07
+I069,A,D,1,It says that the ice is full but there is no ice.,0,AI,14.14
+I070,A,D,1,Occasionally doesn’t remember to stop making ice until VERY FULL.,0,AI,12.75
+I073,A,D,1,Washer vibrates right off the roller.,0,AI,9.18
+I075,A,L,1,"Doesn’t fit the model specified, the openings are completely different",0,AI,6.51
+I076,A,D,1,Let’s coffee grounds into the coffee,0,AI,7.35
+I078,A,D,1,IT worked for a couple of months and just stopped making the ice,0,AI,6.93
+I079,A,D,1,Belt broke within 1 hour of use.,0,AI,5.48
+I081,A,D,1,This igniter broke (lost continuity internally) after 6 1/2 months,0,AI,6.2
+I082,A,D,1,Now it won't even light up when it is plugged in.,0,AI,8.88
+I084,A,D,1,"The motor was still running, but no ice.",0,AI,6.8
+I085,A,D,1,Worked great for 2 days and quit,0,AI,10.26
+I087,A,D,1,it started leaking water out the back all over my counter,0,AI,8.77
+I088,A,D,1,It burnt out after one month and needs to be replaced already.,0,AI,7.08
+I002,B,L,1,"while they say they work with our LG stove, they nowhere near fit.",0,AI,14.68
+I005,B,D,1,Stopped working after 2 months.,0,AI,12.11
+I007,B,D,1,The magnet on bottom of the squishy unicorn came off.,0,AI,15.82
+I008,B,N,0,,0,AI,12.6
+I010,B,L,1,Doesn’t match even with the model number of the stove matching in the description.,0,AI,17.9
+I011,B,N,0,,0,AI,13.31
+I014,B,D,1,The magnet falls right off the dishwasher.,0,AI,9.19
+I017,B,S,0,came with dents and scratches off the truck,0,AI,12.41
+I020,B,L,1,they did not work for our Samsung stove.,0,AI,9.95
+I023,B,N,0,,0,AI,14.98
+I026,B,D,1,then it stopped making ice.,0,AI,17.03
+I028,B,D,1,I could see that they were warped so they don't sit flat.,0,AI,11.03
+I029,B,L,1,"Even though the model was listed, it did not fit!",0,AI,10.38
+I031,B,L,1,Did not fit range model as defined,0,AI,11.57
+I032,B,L,1,The smaller ones fit perfectly. The large did not.,0,AI,6.46
+I034,B,D,1,"after 2 weeks of use, it stopped working entirely.",0,AI,6.79
+I035,B,N,0,,0,AI,6.41
+I038,B,D,1,Brand new and it won’t even power on.,0,AI,7.32
+I041,B,L,1,These do not work for a regular size coffee pot.,0,AI,6.78
+I043,B,L,1,Product clearly says it works with Keurig 2.0 systems but it does not.,0,AI,8.37
+I044,B,N,0,,0,AI,14.35
+I047,B,L,1,"Out of all the options this thing gives, not one of them fit.",0,AI,7.83
+I050,B,I,0,it took a lot of effort getting them threaded on the end of the pipes.,0,AI,9.53
+I053,B,D,1,"Light didn't come on, neither did the heat.",0,AI,13.44
+I056,B,D,1,This belt broke immediately once it was installed and the dryer turned on.,0,AI,7.62
+I059,B,D,1,It stopped making ice shortly after I bought it.,0,AI,12.44
+I061,B,N,0,,0,AI,11.77
+I062,B,L,1,"This tool only fits the front ring, not the back ring.",0,AI,8.82
+I065,B,N,0,,0,AI,7.51
+I068,B,N,0,,0,AI,5.97
+I071,B,D,1,Worked for a total of four times and quit!,0,AI,9.23
+I074,B,D,1,the noise is never ending and very annoying.,0,AI,7.66
+I076,B,D,1,"I had coffee grounds everywhere, including in my cup.",0,AI,7.46
+I077,B,L,1,The gasket is too beefy compared to the factory gasket to keep it closed.,0,AI,10.09
+I080,B,D,1,Water just runs through the filter without giving coffee grounds any time to steep.,0,AI,6.34
+I082,B,D,1,It lasted about 18 months and died.,0,AI,10.01
+I083,B,D,1,This product lasted 10 dry cycles before the element broke in the middle.,0,AI,10.45
+I086,B,L,1,"Although the model number is correct, this filter doesn’t fit my Samsung refrigerator.",0,AI,6.69
+I089,B,L,1,Does not work with GSS25L as stated in description.,0,AI,6.6
+I003,C,D,1,The air is just cold air circulating.,0,AI,12.65
+I006,C,D,1,Unfortunately this ice maker stopped working after 3 months.,0,AI,13.54
+I009,C,D,1,"the fan spins and stops, spins and stops.",0,AI,16.01
+I012,C,D,1,Tips were too slippery to separate coffee filters from the stack.,0,AI,18.37
+I015,C,S,0,First item was received damaged,0,AI,14.56
+I018,C,N,0,,0,AI,10.36
+I021,C,D,1,When I checked the shield was on fire.,0,AI,9.65
+I023,C,N,0,,0,AI,9.64
+I024,C,D,1,The spinner is the waste as practically did not remove any water.,0,AI,12.1
+I027,C,D,1,This filter left a bad taste in the water.,0,AI,10.29
+I030,C,N,0,,0,AI,16.82
+I032,C,L,1,The smaller ones fit perfectly. The large did not.,0,AI,7.98
+I033,C,D,1,Half of the filter stays dry unless I flip it every few hours.,0,AI,13.17
+I036,C,D,1,"I purchased lifetime appliance rack adjusters, and both broke within a month.",0,AI,8.79
+I039,C,D,1,By November 2021 it stopped making ice.,0,AI,7.35
+I041,C,L,1,These do not work for a regular size coffee pot.,0,AI,7.57
+I042,C,L,1,what you actually get in the mail is a FAKE filter,0,AI,8.46
+I045,C,S,0,cooktop arrive broken did not get to use it,0,AI,7.08
+I047,C,L,1,"Out of all the options this thing gives, not one of them fit.",0,AI,8.69
+I048,C,D,1,The clip to snap this product is flimsy and breaks off easily.,0,AI,10.92
+I051,C,L,1,The item was too large for my freezer door.,0,AI,8.27
+I054,C,D,1,now it’s making an awful loud noise.,0,AI,6.7
+I056,C,D,1,This belt broke immediately once it was installed and the dryer turned on.,0,AI,13.53
+I057,C,N,0,,0,AI,10.64
+I060,C,D,1,It also leaked and ruined the table it was sitting on.,0,AI,8.62
+I063,C,D,1,"Doesn't wash upto the expectation, unable to clean the marks.",0,AI,14.49
+I065,C,N,0,,0,AI,10.62
+I066,C,D,1,The IGLOO ice maker worked 2 months after I purchased then stopped making ice.,0,AI,7.09
+I069,C,D,1,It says that the ice is full but there is no ice.,0,AI,6.61
+I072,C,D,1,it take about 3 minutes to fill a cup of water.,0,AI,6.28
+I075,C,L,1,"Doesn’t fit the model specified, the openings are completely different",0,AI,8.33
+I077,C,L,1,The gasket is too beefy compared to the factory gasket to keep it closed.,0,AI,6.71
+I078,C,D,1,"Today is December 29, and unit is running but no ice.",0,AI,7.27
+I080,C,D,1,Water just runs through the filter without giving coffee grounds any time to steep.,0,AI,9.43
+I081,C,D,1,Failed within a month of use for 1-2 hours 5 times a week.,0,AI,6.8
+I083,C,D,1,This product lasted 10 dry cycles before the element broke in the middle.,0,AI,11.03
+I084,C,D,1,"The motor was still running, but no ice.",0,AI,8.41
+I087,C,D,1,it started leaking water out the back all over my counter,0,AI,5.82
+I090,C,D,1,Dryer does take forever.. family of 6 using this full time in our RV,0,AI,7.05
