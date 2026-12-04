@@ -1,9 +1,10 @@
-# Verified end to end with tests/run_smoke_test.sh on Python 3.13.
-# src/08_decision_queue.py records the versions of each real-data run in results/environment.txt.
-pandas==3.0.5
-numpy==2.5.3
-scipy==1.18.1
-scikit-learn==1.9.1
-matplotlib==3.11.2
+# Core versions reported in Section VII of the manuscript.
+pandas==2.2.3
+numpy==2.4.6
+scikit-learn==1.6.1
+
+# Supporting dependencies used for the repository verification run.
+scipy==1.17.0
+matplotlib==3.10.8
 pyyaml==6.0.3
-pyarrow>=15   # optional: parquet storage; the code falls back to gzip CSV without it
+pyarrow==26.0.1

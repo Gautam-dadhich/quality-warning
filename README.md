@@ -3,11 +3,14 @@
 AMLBT course project — Goa Institute of Management, Big Data Analytics.
 Parth Arya, Vijay Krishna, Gautam Dadhich.
 
-Code and archived results for the paper of the same title.
-The project ranks Amazon Appliances products each month for investigation by a
-quality team, using only review information available on the decision date, and
-counts every alert slot, including alerts whose outcome cannot be observed
-because too few reviews arrive in the following month.
+[Read the six-page manuscript](paper/Quality_Warning_Report.pdf) · [Evaluation protocol](PROTOCOL.md) · [Reproduction instructions](#reproduce-the-paper)
+
+The quality team has 50 investigation slots per month. The project ranks
+products using decision-date review information and counts every slot, including
+alerts with too few follow-up reviews to determine the outcome. The manuscript
+reports an exploratory Appliances replay and a transfer evaluation in Musical
+Instruments. Their headline coverage-adjusted versus risk-only counts are
+259 versus 152 and 229 versus 137, respectively.
 
 ## Data access
 
@@ -30,9 +33,11 @@ pip install -r requirements.txt
 bash tests/run_smoke_test.sh        # optional: whole pipeline on synthetic data, ~2 min, no download
 ```
 
-Pinned versions were verified with the smoke test on Python 3.13. Each real-data
-run writes its own versions and hardware to `results/environment.txt`. All
-thresholds, windows, split dates and seeds are in `config.yaml`.
+The core dependency pins match Section VII of the manuscript. The synthetic
+smoke test passed on Python 3.12.16 with these pins. The manuscript reports
+Python 3.13.18 for its original runs. Each real-data run records versions and
+hardware in `results/environment.txt`. Thresholds, windows, split dates and
+seeds are in `config.yaml`.
 
 ## Reproduce the paper
 
@@ -77,14 +82,18 @@ python src/11_case_rules.py     --period val
 python src/12_endpoints.py      --period val
 ```
 
-### 4. Blinded alert audit (analyst time and verified issues)
+### 4. Blinded alert audit
 
 ```bash
-python src/13_audit_sample.py      # audit/audit_packet.html + audit/coding_sheet.csv
-# raters code the sheet by hand, following docs/audit_coding_guide.md
-# (the packet holds raw review text, so it is git-ignored; rebuild it with step 13)
-python src/14_audit_analysis.py    # results/audit_summary.csv, audit_agreement.csv
+python src/13_audit_sample.py
 ```
+
+The sampling script creates an audit packet and a blank coding sheet. The
+coding guide is in [docs/audit_coding_guide.md](docs/audit_coding_guide.md).
+Section V-E of the paper reports the completed study. Reproducing that study
+requires the original completed human and AI ratings and timing records.
+A freshly generated packet does not contain those records. Step 14 summarizes
+a completed sheet using its accompanying key.
 
 ### 5. Archived benchmark of the earlier report (helpful votes included)
 
@@ -101,34 +110,22 @@ superseded by step 2 (`decision_time_benchmark.csv`).
 
 ## Where each result in the paper comes from
 
-| Paper item | File in `results/` |
+| Paper item | Generated files |
 |---|---|
-| Table I (cohort by period) | `label_counts_by_split.csv` |
-| Decision-time benchmark (no helpful votes) | `decision_time_benchmark.csv`, `decision_time_paired.csv` |
-| Archived benchmark (earlier report) | `main_results.csv` |
-| Table III (50-slot replay) | `queue_summary.csv`, rows with `cap = 50` |
-| Table IV (capacity) | `queue_summary.csv`, all caps |
-| Table V (1 January 2022 ledger) | `queue_top50.csv.gz` |
-| Fig. 1 (monthly outcomes) | `queue_monthly.csv`, `cap = 50` |
-| Fig. 2 (yield vs. precision) | `queue_summary.csv`, `cap = 50` |
-| Fig. 3 (time to confirmation) | `warning_days.csv`, method `Coverage-adjusted` |
-| 388 / 170 distinct products | `queue_top50.csv.gz` |
-| Case / reopening rule | `case_rules_summary.csv` |
-| Endpoints E1–E4 | `endpoints.csv`, `endpoints_val.csv`, `transfer_musical/endpoints.csv` |
-| Transfer category | `transfer_musical/queue_summary.csv` |
-| 2021 replay | `queue_summary_val.csv` |
-| Alert audit | `audit_summary.csv`, `audit_by_outcome.csv`, `audit_agreement.csv` |
+| Table I (Appliances benchmark and test queue) | `decision_time_benchmark.csv`, `decision_time_paired.csv`, `queue_summary.csv` |
+| Table II (Musical Instruments and Appliances 2021) | `transfer_musical/queue_summary.csv`, `queue_summary_val.csv` |
+| Table III (endpoints E1–E4) | `transfer_musical/endpoints.csv`, `endpoints_val.csv`, `endpoints.csv` |
+| Table IV (repeat-case analysis) | `case_rules_summary.csv` and the corresponding files for Musical Instruments and Appliances 2021 |
+| Figures 1–3 (monthly outcomes and policy comparisons) | `queue_monthly.csv` and the queue summaries for each evaluation |
+| Section V-E (alert audit) | Completed coding and timing records from the original audit |
+| Section V-F (time to confirmation) | `warning_days.csv`, rows for `Coverage-adjusted` |
 
-**Checks** (Section VII-A of the paper): each policy in `queue_top50.csv.gz` has
-50 distinct product IDs on each of 21 decision dates; grouping the ledger by
-`outcome` reproduces Table III; `warning_days.csv` has 264 `Coverage-adjusted`
-rows with a median of 17 days.
-
-**Time to confirmation** (`days` in `warning_days.csv`) is the number of days
-from the decision date to the first day on which the event criteria were met and
-stayed met through month-end. Because the outcome window is the month that begins
-on the decision date, it cannot exceed about 30 days; it measures how quickly
-confirming reviews arrived, not how far ahead of a problem the alert came.
+The original V2 replay is preserved at [commit d229a01](https://github.com/Gautam-dadhich/quality-warning/tree/d229a0168ab7e1713642f19b647c3ed0a8fe9905/results).
+Its 264 coverage-adjusted and 143 risk-only hits belong to that submission.
+For the final paper, the coverage-adjusted Appliances ledger is expected to
+contain 259 confirmed spikes. The median time to confirmation is 17 days from
+the decision date to the first day the event criteria were met and stayed met
+through month-end.
 
 ## Method summary
 
@@ -185,8 +182,8 @@ results/                 generated tables (CSV) and figures
 
 ## AI use
 
-AI tools (Anthropic's Claude and OpenAI's Codex) were used in this project. For
-the original pipeline, AI helped draft parts of the code and tests. For the
-decision-date extension, AI assisted in designing, coding, running and writing
-it. All code was run and checked by the team, and every number in the paper was
-verified against the files in `results/`. See the AI Use Declaration in the paper.
+Claude and Codex assisted with parts of the original pipeline and tests. AI
+also assisted with the design, implementation, execution and writing of the
+decision-date extension. This repository update used AI assistance to rerun
+the published scripts and compare their outputs with the manuscript. See the
+manuscript for the study's AI use declaration.
