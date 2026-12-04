@@ -1,0 +1,5 @@
+endpoint,metric,a,b,months,estimate,ci_low,ci_high,supported
+E1,hits,Coverage-adjusted,CUSUM,12,10.666666666666666,9.75,11.666666666666666,True
+E2,yield,Coverage-adjusted,Boosting,12,0.13666666666666666,0.11333333333333331,0.16166666666666665,True
+E3,precision,Boosting,Coverage-adjusted,12,0.08449391965992797,0.048531607765057216,0.11206109965868,True
+E4,hits,Coverage-adjusted,CUSUM,12,8.916666666666666,7.666666666666666,10.166666666666668,True

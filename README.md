@@ -20,6 +20,8 @@ https://amazon-reviews-2023.github.io/. The raw files are public but are **not**
 redistributed here; `src/01_download.py` fetches them from the official McAuley Lab
 mirrors (no account needed) and checks the Appliances file against SHA-256
 `150f209befceaa6f837abc997065b2d251034bbbda19bebc4ad56dac779730c2`.
+For Musical Instruments, the verification run recorded SHA-256
+`0e7bf61672d2a984b153d6999ac7321fb4b29642f05c04496f54507437bbbfee`.
 If the download fails, save the category's "review" file from the dataset page as
 `data/raw/<Category>.jsonl.gz`. Everything else is rebuilt by the scripts.
 
@@ -41,7 +43,9 @@ seeds are in `config.yaml`.
 
 ## Reproduce the paper
 
-Steps 1–2 need about 10 GB RAM (free Google Colab is enough).
+Run the full-data steps one at a time. Keep Parquet enabled through PyArrow.
+Reading intermediate values through gzip CSV can change floating-point
+features enough to change the rankings.
 
 ### 1. Build the data (Appliances)
 
@@ -112,20 +116,30 @@ superseded by step 2 (`decision_time_benchmark.csv`).
 
 | Paper item | Generated files |
 |---|---|
-| Table I (Appliances benchmark and test queue) | `decision_time_benchmark.csv`, `decision_time_paired.csv`, `queue_summary.csv` |
-| Table II (Musical Instruments and Appliances 2021) | `transfer_musical/queue_summary.csv`, `queue_summary_val.csv` |
-| Table III (endpoints E1–E4) | `transfer_musical/endpoints.csv`, `endpoints_val.csv`, `endpoints.csv` |
-| Table IV (repeat-case analysis) | `case_rules_summary.csv` and the corresponding files for Musical Instruments and Appliances 2021 |
-| Figures 1–3 (monthly outcomes and policy comparisons) | `queue_monthly.csv` and the queue summaries for each evaluation |
-| Section V-E (alert audit) | Completed coding and timing records from the original audit |
-| Section V-F (time to confirmation) | `warning_days.csv`, rows for `Coverage-adjusted` |
+| Table I (Appliances benchmark and test queue) | [Benchmark](results/decision_time_benchmark.csv), [paired AP comparisons](results/decision_time_paired.csv), [queue summary](results/queue_summary.csv) |
+| Table II (Musical Instruments and Appliances 2021) | [Musical Instruments](results/transfer_musical/queue_summary.csv), [Appliances 2021](results/queue_summary_val.csv) |
+| Table III (endpoints E1–E4) | [Musical Instruments](results/transfer_musical/endpoints.csv), [Appliances 2021](results/endpoints_val.csv), [Appliances 2022–23](results/endpoints.csv) |
+| Table IV (repeat-case analysis) | [Musical Instruments](results/transfer_musical/case_rules_summary.csv), [Appliances 2021](results/case_rules_summary_val.csv), [Appliances 2022–23](results/case_rules_summary.csv) |
+| Figures 1–3 (monthly outcomes and policy comparisons) | [Monthly Appliances counts](results/queue_monthly.csv) and the summaries linked in Tables I–II above |
+| Section V-E (alert audit) | The manuscript reports the results. The original completed coding and timing records are needed to recompute them. |
+| Figure 4 and Section V-F (time to confirmation) | [Dated crossings](results/warning_days.csv) and the [50-slot alert ledger](results/queue_top50.csv.gz) |
 
-The original V2 replay is preserved at [commit d229a01](https://github.com/Gautam-dadhich/quality-warning/tree/d229a0168ab7e1713642f19b647c3ed0a8fe9905/results).
-Its 264 coverage-adjusted and 143 risk-only hits belong to that submission.
-For the final paper, the coverage-adjusted Appliances ledger is expected to
-contain 259 confirmed spikes. The median time to confirmation is 17 days from
-the decision date to the first day the event criteria were met and stayed met
-through month-end.
+For the 50-slot Appliances test queue, grouping the ledger by outcome gives
+259 confirmed spikes, 529 observable non-events and 262 unknowns for
+coverage-adjusted ranking. Risk-only boosting gives 152, 190 and 708.
+Joining the 259 confirmed alerts to their dated crossings gives a median of
+17 days. The original V2 replay, with 264 and 143 confirmed spikes, is
+preserved in [its original revision](https://github.com/Gautam-dadhich/quality-warning/tree/d229a0168ab7e1713642f19b647c3ed0a8fe9905/results).
+
+The released CSVs come from the repository verification run described above.
+The published queue counts and case-rule results reproduce the manuscript.
+The full-text boosting row in Table I differs in this run. Its test average
+precision was 0.306494 with 157 confirmed spikes at 50 slots per month.
+The manuscript reports 0.307 and 164. The CSV retains the rerun values.
+
+The time to confirmation runs from the decision date to the first day on which
+the event criteria were met and stayed met through month-end. The one-month
+outcome window bounds this interval to about 30 days.
 
 ## Method summary
 
