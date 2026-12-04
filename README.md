@@ -199,8 +199,6 @@ results/                 generated tables (CSV) and figures
 
 ## AI use
 
-Claude and Codex assisted with parts of the original pipeline and tests. AI
-also assisted with the design, implementation, execution and writing of the
-decision-date extension. This repository update used AI assistance to rerun
-the published scripts and compare their outputs with the manuscript. See the
-manuscript for the study's AI use declaration.
+From the [report’s AI Use Declaration](paper/Quality_Warning_Report.pdf):
+
+> AI tools were used in this project. In the code, AI wrote parts of the data-processing, modelling and evaluation scripts in `src/`, and the plotting and table-generation code. The team ran, debugged and checked all of it. In the report, AI drafted initial versions of parts and suggested wording. The study design, research questions, choice of baselines and interpretation of results are the team's own. The team verified every reported number against the generated output files and checked every reference.
